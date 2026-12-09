@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GTA 3D: NEO STREET — Ochiq Shahar Oʻyini</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="gameContainer" class="game-container"></div>
+
+  <!-- Yuqori HUD Panel -->
+  <header class="hud-top">
+    <div class="hud-brand">
+      <span class="badge-3d">3D</span>
+      <div>
+        <h1>GTA 3D: NEO STREET</h1>
+        <small id="modeLabel">Rejim: Piyoda</small>
+      </div>
+    </div>
+
+    <div class="hud-stats">
+      <div class="stat-box cash-box">
+        <span class="stat-label">PUL</span>
+        <strong id="cashDisplay">$500</strong>
+      </div>
+      <div class="stat-box best-box">
+        <span class="stat-label">REKORD</span>
+        <strong id="bestCashDisplay">$500</strong>
+      </div>
+      <div class="stat-box wanted-box">
+        <span class="stat-label">WANTED</span>
+        <div id="wantedStars" class="wanted-stars" aria-label="Wanted darajasi">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-bars">
+      <div class="bar-group">
+        <div class="bar-header"><span>JON (HP)</span><span id="hpText">100%</span></div>
+        <div class="bar-track"><div id="hpFill" class="bar-fill hp-fill" style="width:100%"></div></div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-header"><span>NITRO / STAMINA</span><span id="nitroText">100%</span></div>
+        <div class="bar-track"><div id="nitroFill" class="bar-fill nitro-fill" style="width:100%"></div></div>
+      </div>
+    </div>
+
+    <div class="hud-actions">
+      <button id="soundToggleBtn" class="hud-btn" type="button" title="Ovozni yoqish/oʻchirish">🔊 Ovoz</button>
+      <button id="pauseBtn" class="hud-btn" type="button" title="Pauza (P / Esc)">⏸ Pauza</button>
+      <button id="restartBtn" class="hud-btn danger" type="button" title="Qayta boshlash">↻ Qayta</button>
+    </div>
+  </header>
+
+  <!-- Missiya paneli -->
+  <section class="mission-banner" aria-live="polite">
+    <div class="mission-badge" id="missionStepBadge">MISSIYA #1</div>
+    <p id="missionText">Yashil nurli nuqtaga borib paketni oling!</p>
+    <span id="missionTimer" class="mission-timer">60s</span>
+  </section>
+
+  <!-- Kontekst tugma / ko'rsatma -->
+  <div id="contextPrompt" class="context-prompt hidden">Mashinaga oʻtirish uchun <strong>[E]</strong> bosing</div>
+
+  <!-- 2D Mini Radar -->
+  <aside class="radar-card" aria-label="Mini xarita radari">
+    <canvas id="radarCanvas" width="168" height="168"></canvas>
+    <span class="radar-label">NEO RADAR</span>
+  </aside>
+
+  <!-- Mobil sensor boshqaruvi -->
+  <div class="touch-controls" id="touchControls">
+    <div class="touch-pad">
+      <button data-key="KeyW" type="button">▲</button>
+      <div class="touch-row">
+        <button data-key="KeyA" type="button">◀</button>
+        <button data-key="KeyS" type="button">▼</button>
+        <button data-key="KeyD" type="button">▶</button>
+      </div>
+    </div>
+    <div class="touch-actions">
+      <button id="touchEnterBtn" type="button">E (Mashina)</button>
+      <button data-key="ShiftLeft" type="button">NITRO</button>
+      <button data-key="Space" type="button">DRIFT</button>
+    </div>
+  </div>
+
+  <!-- Start / Pauza / Game Over Overlay -->
+  <div id="overlayModal" class="overlay-backdrop">
+    <div class="overlay-card">
+      <span class="overlay-tag">OPEN WORLD 3D</span>
+      <h2 id="overlayTitle">GTA 3D: NEO STREET</h2>
+      <p id="overlayDesc">Tungi neo-shaharda erkin harakatlaning, sport mashinalarga oʻtiring, missiyalarni bajaring va politsiya taʼqibidan qoching!</p>
+
+      <div class="controls-guide">
+        <div><strong>W A S D / Strelkalar:</strong> Yurish va haydash</div>
+        <div><strong>E / F:</strong> Mashinaga oʻtirish / tushish</div>
+        <div><strong>Shift:</strong> Yugurish / Nitro tezlanish</div>
+        <div><strong>Space:</strong> Sakrash / Qoʻl tormozi (Drift)</div>
+        <div><strong>P / Esc:</strong> Pauza</div>
+      </div>
+
+      <button id="startGameBtn" class="start-btn" type="button">Oʻyinni boshlash</button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
